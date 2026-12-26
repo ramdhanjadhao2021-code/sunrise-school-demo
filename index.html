@@ -1,1 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunrise English Medium School, Yavatmal</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #0f2557;
+      --accent: #f59e0b;
+      --light: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Navbar */
+    header {
+      background: var(--primary);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* Notice Ticker */
+    .notice-bar {
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 600;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 37, 87, 0.92), rgba(30, 58, 138, 0.85)),
+                  url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: var(--white);
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 28px;
+      opacity: 0.92;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary-dark);
+      padding: 12px 26px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+      margin-left: 10px;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* Highlights / Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: -40px;
+      position: relative;
+      z-index: 10;
+      padding: 0 20px;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stat-card {
+      background: var(--white);
+      padding: 22px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border-top: 4px solid var(--accent);
+    }
+
+    .stat-card h3 {
+      font-size: 1.7rem;
+      color: var(--primary);
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    /* Principal Message */
+    .message-box {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border-left: 6px solid var(--primary);
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .message-box h4 {
+      margin-top: 16px;
+      color: var(--primary-dark);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Admission Form */
+    .form-box {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 32px 20px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      opacity: 0.85;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.8rem; }
+      .btn-outline { margin-left: 0; margin-top: 10px; display: inline-block; }
+      .menu-btn { display: block; }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: var(--primary-dark);
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        padding: 16px 20px;
+      }
+      nav ul.active { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo"><span>☀</span> Sunrise English Medium School</div>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <nav>
+        <ul id="navLinks">
+          <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+          <li><a href="#about" onclick="toggleMenu()">About</a></li>
+          <li><a href="#facilities" onclick="toggleMenu()">Facilities</a></li>
+          <li><a href="#gallery" onclick="toggleMenu()">Gallery</a></li>
+          <li><a href="#admission" onclick="toggleMenu()">Admission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Notice Bar -->
+  <div class="notice-bar">
+    📢 Admissions Open for Academic Session 2027–28 (Nursery to Class 10) | Contact School Office for Details
+  </div>
+
+  <!-- Hero -->
+  <div class="hero" id="home">
+    <h1>Shaping Bright Futures in Yavatmal</h1>
+    <p>Quality English Medium Education (Maharashtra State Board SSC) focused on academics, discipline, sports, and all-round student development.</p>
+    <a href="#admission" class="btn">Admission Inquiry</a>
+    <a href="#facilities" class="btn btn-outline">Explore Campus</a>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <h3>SSC Board</h3>
+      <p>English Medium Curriculum</p>
+    </div>
+    <div class="stat-card">
+      <h3>100%</h3>
+      <p>Dedicated Faculty Support</p>
+    </div>
+    <div class="stat-card">
+      <h3>Sports</h3>
+      <p>District & State Participation</p>
+    </div>
+    <div class="stat-card">
+      <h3>Smart Labs</h3>
+      <p>Science & Computer Learning</p>
+    </div>
+  </div>
+
+  <!-- About & Principal Message -->
+  <section id="about">
+    <div class="section-title">
+      <h2>Principal's Message</h2>
+      <p>Committed to academic excellence and strong values</p>
+    </div>
+    <div class="message-box">
+      <p>"At Sunrise English Medium School, Yavatmal, we believe every child has unique potential. Our goal is to provide a supportive, disciplined, and modern learning environment where students build strong foundations in academics, communication, and sportsmanship—preparing them to succeed in SSC Board exams and beyond."</p>
+      <h4>— Principal, Sunrise English Medium School (Demo)</h4>
+    </div>
+  </section>
+
+  <!-- Facilities -->
+  <section id="facilities">
+    <div class="section-title">
+      <h2>Our Facilities</h2>
+      <p>Everything students need to learn, grow, and excel</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>🔬 Science & Computer Labs</h3>
+        <p>Well-equipped labs for practical experiments and digital literacy to make learning hands-on and engaging.</p>
+      </div>
+      <div class="card">
+        <h3>🏀 Sports & Athletics</h3>
+        <p>Dedicated coaching and ground facilities for basketball, indoor games, and inter-school tournaments.</p>
+      </div>
+      <div class="card">
+        <h3>📚 Library & Study Zone</h3>
+        <p>Rich collection of textbooks, reference guides, and storybooks to build strong reading habits.</p>
+      </div>
+      <div class="card">
+        <h3>👩‍🏫 Experienced Teachers</h3>
+        <p>Personal attention, regular unit tests, and dedicated guidance for Class 10 board examination preparation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="section-title">
+      <h2>Campus Gallery</h2>
+      <p>Sample visuals — will be replaced with real school photos</p>
+    </div>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Classroom" />
+      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=80" alt="Sports" />
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="Science Lab" />
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80" alt="School Campus" />
+    </div>
+  </section>
+
+  <!-- Admission Inquiry -->
+  <section id="admission">
+    <div class="section-title">
+      <h2>Admission Inquiry</h2>
+      <p>Submit your details and our office will contact you shortly</p>
+    </div>
+    <div class="form-box">
+      <form onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" required placeholder="Enter student full name" />
+        </div>
+        <div class="form-group">
+          <label for="parentPhone">Parent Mobile Number</label>
+          <input type="tel" id="parentPhone" required placeholder="Enter 10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label for="classSelect">Class Applying For</label>
+          <select id="classSelect" required>
+            <option value="">Select Class</option>
+            <option>Nursery / KG</option>
+            <option>Class 1 to 5</option>
+            <option>Class 6 to 8</option>
+            <option>Class 9 / Class 10 (SSC)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message (Optional)</label>
+          <textarea id="message" rows="3" placeholder="Any specific question?"></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Submit Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h3>Sunrise English Medium School, Yavatmal</h3>
+    <p>Address: Yavatmal, Maharashtra | Phone: +91 XXXXX XXXXX | Email: info@sunriseschool-demo.in</p>
+    <p style="margin-top: 12px; font-size: 0.8rem; opacity: 0.7;">Demo Website Preview</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      nav.classList.toggle('active');
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('studentName').value;
+      alert("Thank you, " + name + "! This is a demo preview. In the final version, inquiries will go directly to the school's WhatsApp or Email.");
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
 
